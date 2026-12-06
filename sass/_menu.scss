@@ -1,0 +1,103 @@
+// Slide-out menu, opened with pure CSS: the burger links to #menu, so the
+// panel is shown while it is the URL :target. Closing links point to #close,
+// which matches no element, so the page does not jump.
+// While closed the panel is visibility: hidden, which also keeps its links out
+// of the tab order. Visibility switches after the slide-out transition ends.
+
+.menu {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 8rem; // Right edge of the sidebar column
+    z-index: $z-menu;
+    width: 32rem;
+    max-width: calc(100vw - 8rem);
+    overflow-y: auto;
+
+    background-color: $color-secondary;
+    padding: 10rem 4rem 4rem;
+
+    visibility: hidden;
+    transform: translateX(-100%); // Hidden behind the sidebar
+    transition: transform $menu-transition, visibility 0s $menu-transition;
+
+    @media only screen and (max-width: $bp-large) {
+        top: 6rem; // Below the fixed top bar
+        bottom: auto;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100vh - 6rem);
+        padding: 4rem 6rem;
+
+        transform: translateY(-100%); // Hidden behind the top bar
+    }
+
+    &:target {
+        visibility: visible;
+        transform: none;
+        transition: transform $menu-transition;
+    }
+
+    &__list {
+        list-style: none;
+
+        display: grid;
+        grid-row-gap: 1rem;
+    }
+
+    &__link:link,
+    &__link:visited {
+        display: block;
+        padding: 1.5rem 2rem;
+
+        font-family: $font-display;
+        font-size: 2rem;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $color-grey-light-1;
+
+        border-left: 2px solid transparent;
+        transition: all 0.2s;
+    }
+
+    &__link:hover,
+    &__link:focus-visible {
+        color: $color-primary;
+        border-left-color: $color-primary;
+        background-color: rgba(#fff, 0.05);
+    }
+
+    &__link:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+}
+
+// Dims the page behind the open menu; clicking it closes the menu.
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-menu-backdrop;
+    background-color: rgba($color-secondary, 0.6);
+    cursor: default;
+
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity $menu-transition, visibility 0s $menu-transition;
+
+    .menu:target + & {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity $menu-transition;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu:target,
+    .menu-backdrop,
+    .menu:target + .menu-backdrop {
+        transition: none;
+    }
+}

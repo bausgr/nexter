@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.nuxt/
+.output/
+
+# Generated CSS intermediates (css/style.css is committed: the page loads it)
+css/style.comp.css
+css/style.prefix.css
+css/*.map
+
+# Environment and platform
+.env*
+!.env.example
+.vercel/
+
+# Tool leftovers
+.playwright-mcp/

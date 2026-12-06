@@ -1,0 +1,113 @@
+// Stacking order shared with _menu.scss (story images use z-index 20).
+$z-menu-backdrop: 50;
+$z-menu: 60;
+$z-sidebar: 70;
+
+$menu-transition: 0.4s;
+
+.sidebar {
+    background-color: $color-primary;
+    grid-column: sidebar-start / sidebar-end;
+    grid-row: 1 / -1;
+    position: relative;
+    z-index: $z-sidebar; // Keeps the sidebar above the menu panel sliding out behind it
+
+    display: flex;
+    justify-content: center;
+
+    @media only screen and (max-width: $bp-large) {
+        grid-column: 1 / -1;
+        grid-row: 1 / 2;
+    }
+
+    // Holds the burger icon and the open/close links. It stays in view while
+    // the page scrolls: sticky inside the full-height sidebar column on desktop,
+    // a fixed top bar on smaller screens (row 1 keeps its 6rem as a placeholder).
+    &__toggle {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        width: 100%;
+        height: 8rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        @media only screen and (max-width: $bp-large) {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 6rem;
+            padding-right: 3rem;
+            justify-content: flex-end;
+            background-color: $color-primary;
+        }
+    }
+}
+
+// The three-line burger, drawn with the element and its two pseudo-elements.
+.nav-icon {
+    position: relative;
+    width: 4.5rem;
+    height: 2px;
+    background-color: #fff;
+    transition: background-color 0.2s;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #fff;
+        transition: transform $menu-transition;
+    }
+
+    &::before { transform: translateY(-1.4rem); }
+    &::after { transform: translateY(1.4rem); }
+
+    @media only screen and (max-width: $bp-large) {
+        &::before { transform: translateY(-1.1rem); }
+        &::after { transform: translateY(1.1rem); }
+    }
+}
+
+// Transparent links laid over the icon; only one is shown at a time.
+.nav-btn {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: transparent;
+    font-size: 0;
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -0.8rem;
+    }
+
+    &--close { display: none; }
+}
+
+// Menu open (#menu is the URL target): swap the links and turn the burger into an X.
+.container:has(#menu:target) {
+    .nav-btn--open { display: none; }
+    .nav-btn--close { display: block; }
+
+    .nav-icon {
+        background-color: transparent;
+
+        &::before { transform: rotate(45deg); }
+        &::after { transform: rotate(-45deg); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-icon,
+    .nav-icon::before,
+    .nav-icon::after {
+        transition: none;
+    }
+}
